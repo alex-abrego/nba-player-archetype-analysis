@@ -4,7 +4,7 @@ import duckdb
 import joblib
 import numpy as np
 
-from nba_archetypes.config import (RAW_DATA_DIR, INTERIM_DATA_DIR, PROCESSED_DATA_DIR, SQL_DIR,)
+from nba_archetypes.config import (RAW_DATA_DIR, INTERIM_DATA_DIR, PROCESSED_DATA_DIR, SQL_DIR, REQUIRED_RAW_TABLES,)
 
 from nba_archetypes.feature_engineering import (build_dimension_scores, engineer_style_features,)
 
@@ -13,21 +13,7 @@ def main():
     output_dir = Path(PROCESSED_DATA_DIR)
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    source_tables = [
-        "base_stats",
-        "advanced_stats",
-        "possessions_stats",
-        "passing_stats",
-        "drives_stats",
-        "shot_locations",
-        "pullupshot_stats",
-        "scoring_stats",
-        "catchshoot_stats",
-        "painttouch_stats",
-        "posttouch_stats",
-        "hustle_stats",
-        "rebounding_stats",
-        ]
+    source_tables = REQUIRED_RAW_TABLES
 
     source_paths = {name: RAW_DATA_DIR / f"{name}.parquet" for name in source_tables}
 
@@ -75,11 +61,7 @@ def main():
         "PAINT_TOUCHES": "PAINT_TOUCHES_PER_100",
         "POST_TOUCHES": "POST_TOUCHES_PER_100",
         "SCREEN_ASSISTS": "SCREEN_ASSISTS_PER_100",
-        "DEFLECTIONS": "DEFLECTIONS_PER_100",
-        "CONTESTED_SHOTS_2PT": "CONTESTED_2PT_PER_100",
-        "BLK": "BLK_PER_100",
         "OREB_CHANCES": "OREB_CHANCES_PER_100",
-        "DREB_CHANCES": "DREB_CHANCES_PER_100",
         }
 
     ADJUSTMENT_FEATURES = [
@@ -134,30 +116,14 @@ def main():
             "OREB_CHANCES_PER_100",
             "PAINT_ADJUSTED_OREB",
         ],
-        "DEFENSIVE_DISRUPTION": [
-            "DEFLECTIONS_PER_100",
-        ],
-        "PERIMETER_DEFENSE": [
-            "CONTESTED_3PT_SHARE",
-        ],
-        "INTERIOR_DEFENSE": [
-            "CONTESTED_2PT_PER_100",
-            "BLK_PER_100",
-        ],
-        "DEFENSIVE_REBOUNDING": [
-            "DREB_CHANCES_PER_100",
-        ],
         }
 
     LOG_FEATURES = [
         "POST_TOUCHES_PER_100",
-        "BLK_PER_100",
         "SCREEN_ASSISTS_PER_100",
         "OREB_CHANCES_PER_100",
         "PAINT_TOUCHES_PER_100",
-        "CONTESTED_2PT_PER_100",
         "PULL_UP_FGA_PER_100",
-        "DEFLECTIONS_PER_100",
         ]
 
     output, feature_scaler, dimension_scaler = (

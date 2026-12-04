@@ -20,3 +20,21 @@ METADATA_DIR = PROJECT_ROOT / "data" / "metadata"
 SQL_DIR = PROJECT_ROOT / "sql"
 
 FIGURES_DIR = PROJECT_ROOT / "figures"
+
+# Raw Datasets Required
+
+REQUIRED_RAW_TABLES = [
+    "base_stats",
+    "advanced_stats",
+    "scoring_stats",
+    "passing_stats",
+    "rebounding_stats",
+    "possessions_stats",
+    "drives_stats",
+    "catchshoot_stats",
+    "pullupshot_stats",
+    "posttouch_stats",
+    "painttouch_stats",
+    "shot_locations",
+    "hustle_stats",
+]

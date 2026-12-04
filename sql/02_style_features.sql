@@ -5,7 +5,6 @@ SELECT
 
     b.FGA,
     b.FG3A,
-    b.BLK,
 
     a.USG_PCT,
 
@@ -30,13 +29,8 @@ SELECT
     post.POST_TOUCHES,
 
     hust.SCREEN_ASSISTS,
-    hust.DEFLECTIONS,
-    hust.CONTESTED_SHOTS,
-    hust.CONTESTED_SHOTS_3PT,
-    hust.CONTESTED_SHOTS_2PT,
 
-    reb.OREB_CHANCES,
-    reb.DREB_CHANCES
+    reb.OREB_CHANCES
 
 FROM eligible_players AS e
 

@@ -1,5 +1,6 @@
 import pandas as pd
 import duckdb
+from scipy import datasets
 
 from nba_archetypes.config import (
     RAW_DATA_DIR,
@@ -7,6 +8,7 @@ from nba_archetypes.config import (
     METADATA_DIR,
     SQL_DIR,
     MIN_MINUTES,
+    REQUIRED_RAW_TABLES,
 )
 
 from nba_archetypes.data_validation import (dataset_inventory, missing_value_report)
@@ -17,12 +19,15 @@ def main():
     # Loads collected datasets.
     datasets = {}
 
-    for file in sorted(RAW_DATA_DIR.glob("*.parquet")):
-        datasets[file.stem] = pd.read_parquet(file)
+    for name in REQUIRED_RAW_TABLES:
+        file_path = RAW_DATA_DIR / f"{name}.parquet"
 
-    for name in ["base_stats", "advanced_stats"]:
-        if name not in datasets:
-            raise FileNotFoundError(f"Missing dataset: {name}")
+        if not file_path.exists():
+            raise FileNotFoundError(
+                f"Missing required dataset: {file_path.name}"
+            )
+
+        datasets[name] = pd.read_parquet(file_path)
 
     # Executes eligible players SQL query.
     core_data = {
